@@ -3,6 +3,7 @@ import { getInitialData } from '../utils';
 import { showFormattedDate } from '../utils';
 import NoteInput from './NoteInput';
 import NotesList from './NotesList';
+import NoteSearch from './NoteSearch';
 import NoteActionButton from './NoteActionButton';
 
 class App extends React.Component {
@@ -74,11 +75,16 @@ class App extends React.Component {
             aria-labelledby="active-notes-title"
             data-testid="active-notes-section"
           >
+            <NoteSearch
+              search={this.state.searchKeyword}
+              onChange={this.onSearchHandler}
+            />
             <h2 id="active-notes-title">Catatan Aktif</h2>
             <NotesList
               notes={activeNotes}
               onDelete={this.onDeleteHandler}
               onArchive={this.onArchiveHandler}
+              searchKeyword={this.state.searchKeyword}
               dataTestId="active-notes-list"
             />
           </section>
@@ -91,6 +97,7 @@ class App extends React.Component {
               notes={archivedNotes}
               onDelete={this.onDeleteHandler}
               onArchive={this.onArchiveHandler}
+              searchKeyword={this.state.searchKeyword}
               dataTestId="archived-notes-list"
             />
           </section>

@@ -1,7 +1,7 @@
 import React from 'react';
 import NoteItem from './NoteItem';
 
-function NotesList({ notes, onDelete, onArchive, dataTestId = 'notes-list' }) {
+function NotesList({ notes, onDelete, onArchive, dataTestId = 'notes-list', searchKeyword }) {
   // TODO [Basic] validasi notes agar tidak kosong.
   const hasNotes = notes?.length > 0; // update dengan nilai yang sesuai
 
@@ -29,6 +29,7 @@ function NotesList({ notes, onDelete, onArchive, dataTestId = 'notes-list' }) {
             note={note}
             onDelete={onDelete}
             onArchive={onArchive}
+            searchKeyword={searchKeyword}
           />
         ))
       }
