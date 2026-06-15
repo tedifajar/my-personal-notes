@@ -1,5 +1,6 @@
 import React from 'react';
 import { getInitialData } from '../utils';
+import { showFormattedDate } from '../utils';
 import NoteInput from './NoteInput';
 import NotesList from './NotesList';
 import NoteActionButton from './NoteActionButton';
@@ -24,9 +25,13 @@ class App extends React.Component {
 
   onAddNoteHandler({ title, body }) {
     // TODO [Basic] tambahkan catatan baru ke state.notes gunakan spread operator dan +new Date() sebagai id.
-    
+    const id = +new Date();
+    const archived = false;
+    const createdAt = new Date().toISOString();
+    const newNote = { id, title, body, createdAt, archived}
+
     // TODO [Advanced] setelah menambahkan, pastikan catatan baru muncul pada daftar aktif.
-    console.warn('[TODO] Implement onAddNoteHandler', { title, body });
+    this.setState({ notes: [newNote, ...this.state.notes] });
   }
 
   onDeleteHandler(id) {
@@ -37,7 +42,8 @@ class App extends React.Component {
 
   onArchiveHandler(id) {
     // TODO [Advanced] gunakan array.map untuk toggle nilai archived catatan sesuai id dan pisahkan daftar aktif/arsip.
-    console.warn('[TODO] Implement onArchiveHandler', { id });
+    const updatedNotes = this.state.notes.map(note => note.id === id ? {...note, archived: !note.archived} : note);
+    this.setState({ notes: updatedNotes });
   }
 
   onSearchHandler(keyword) {
@@ -52,9 +58,10 @@ class App extends React.Component {
     const filteredNotes = notes.filter(note => 
       note.title.toLowerCase().includes(searchKeyword.toLowerCase())
     );
+
     // TODO [Advanced] pisahkan catatan aktif dan arsip menggunakan array.filter, lalu urutkan berdasarkan tanggal terbaru.
-    const activeNotes = filteredNotes;
-    const archivedNotes = filteredNotes;
+    const activeNotes = filteredNotes.filter(status => status.archived == false).sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+    const archivedNotes = filteredNotes.filter(status => status.archived == true).sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
 
     return (
       <div className="note-app" data-testid="note-app">
